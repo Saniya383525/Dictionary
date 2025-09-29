@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dictionary Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(dictionary1.jpg);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      /* background-color: #fff; */
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      text-align: center;
+      margin-bottom: 400px;
+    }
+
+    .container h1 {
+      color:whitesmoke;
+      margin-bottom: 20px;
+      font-family: cursive;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+    }
+
+    .meaning, .synonyms {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .synonyms ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .synonyms ul li {
+      background-color: #f1f1f1;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Dictionary Search</h1>
+    <input type="text" id="wordInput" placeholder="Enter a word" />
+    <button onclick="getWordDetails()">Search</button>
+
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    function getWordDetails() {
+      const word = document.getElementById("wordInput").value.trim();
+      const resultDiv = document.getElementById("result");
+      const errorDiv = document.getElementById("error");
+      resultDiv.innerHTML = "";
+      errorDiv.innerHTML = "";
+
+      if (!word) {
+        errorDiv.textContent = "Please enter a word to search.";
+        return;
+      }
+
+      const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`;
+
+      fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Word not found!");
+          }
+          return response.json();
+        })
+        .then(data => {
+          // Extract meanings and synonyms from the API response
+          const meanings = data[0].meanings;
+          const synonyms = meanings[0].synonyms || [];
+
+          // Display the meanings
+          let meaningHTML = "<div class='meaning'><h3>Meanings:</h3>";
+          meanings.forEach(meaning => {
+            meaningHTML += `<p><strong>${meaning.partOfSpeech}</strong>: ${meaning.definitions[0].definition}</p>`;
+          });
+          meaningHTML += "</div>";
+
+          // Display synonyms
+          let synonymsHTML = "<div class='synonyms'><h3>Synonyms:</h3>";
+          if (synonyms.length > 0) {
+            synonyms.forEach(synonym => {
+              synonymsHTML += `<ul><li>${synonym}</li></ul>`;
+            });
+          } else {
+            synonymsHTML += "<p>No synonyms found.</p>";
+          }
+          synonymsHTML += "</div>";
+
+          resultDiv.innerHTML = meaningHTML + synonymsHTML;
+        })
+        .catch(error => {
+          errorDiv.textContent = error.message;
+        });
+    }
+  </script>
+
+</body>
+</html>

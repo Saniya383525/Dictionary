@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  background-image: url(dictionary1.jpg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  /* background-color: white; */
+  padding: 40px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  margin-bottom: 350px;
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.login-container button {
+  width: 320px;
+  padding: 10px;
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+
+}
+
+.login-container button:hover {
+  background-color: #45a049;
+}
+
+#message {
+  margin-top: 10px;
+  text-align: center;
+  color: red;
+}
+h2{
+    font-family: cursive;
+    color: antiquewhite;
+}
+
+
+    </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p id="message"></p>
+    </form>
+  </div>
+<a href="index.html"></a>
+  <script>
+    // Dictionary with usernames and passwords
+const users = {
+  "sagina": "2005",
+  "sani": "2006",
+  "saniya": "2005"
+};
+
+// Login form handler
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const message = document.getElementById("message");
+
+  if (users[username] && users[username] === password) {
+    message.style.color = "green";
+    message.textContent = "Login successful!";
+    window.location.href="home.html";
+    // Redirect or additional logic here
+  } else {
+    message.style.color = "red";
+    message.textContent = "Invalid username or password.";
+  }
+});
+
+  </script>
+</body>
+</html>

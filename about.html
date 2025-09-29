@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dictionary App - About Us</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url(dictionary1.jpg);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #about-us-container {
+      /* background: white; */
+      max-width: 600px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color:whitesmoke;
+      margin-bottom: 15px;
+    }
+
+    #toggleBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #toggleBtn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="about-us-container">
+    <h2>About Us</h2>
+    <div id="aboutContent">
+      <p>Welcome to <strong>Dictionary</strong>, your friendly companion for discovering the meanings, definitions, and examples of thousands of English words.</p>
+      <p>Our mission is to make language learning easy and accessible for everyone. Whether you're a student, professional, or curious learner, WordWise helps you expand your vocabulary with ease.</p>
+      <p>This app uses reliable dictionary data and a clean interface to provide quick, accurate definitions right at your fingertips.</p>
+      <p style="font-style: italic; color: #555;"></p>
+    </div>
+    <button id="toggleBtn">Hide About Us</button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const aboutContent = document.getElementById('aboutContent');
+
+    toggleBtn.addEventListener('click', () => {
+      if (aboutContent.style.display === 'none') {
+        aboutContent.style.display = 'block';
+        toggleBtn.textContent = 'Hide About Us';
+      } else {
+        aboutContent.style.display = 'none';
+        toggleBtn.textContent = 'Show About Us';
+      }
+    });
+  </script>
+
+</body>
+</html>
